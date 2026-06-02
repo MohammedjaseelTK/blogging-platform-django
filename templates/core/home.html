@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        Welcome to MyBlog
+    </h1>
+
+    <!-- Categories -->
+
+    <h3>Categories</h3>
+
+    <div class="mb-5">
+
+        {% for category in categories %}
+
+            <span class="badge bg-primary p-2 me-2">
+                <a
+                  href="{% url 'posts_by_category' category.slug %}"
+                  class="text-white text-decoration-none">
+
+                    {{ category.name }}
+
+                </a>
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Featured Posts -->
+
+    <h3 class="mb-3">
+        Featured Posts
+    </h3>
+
+    <div class="row">
+
+        {% for post in featured_posts %}
+
+        <div class="col-md-3 mb-4">
+
+            <a href="{% url 'blog_detail' post.slug %}"
+               class="text-decoration-none text-dark">
+
+                <div class="card h-100">
+
+                    <img src="{{ post.image.url }}"
+                         class="card-img-top"
+                         alt="{{ post.title }}">
+
+                    <div class="card-body">
+
+                        <h5>
+                            {{ post.title }}
+                        </h5>
+
+                        <p>
+                            {{ post.short_description|truncatewords:15 }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Recent Posts -->
+
+    <h3 class="mt-5 mb-3">
+        Recent Articles
+    </h3>
+
+    <div class="row">
+
+        {% for post in recent_posts %}
+
+        <div class="col-md-4 mb-4">
+
+            <a href="{% url 'blog_detail' post.slug %}"
+               class="text-decoration-none text-dark">
+
+                <div class="card h-100">
+
+                    <img src="{{ post.image.url }}"
+                         class="card-img-top"
+                         alt="{{ post.title }}">
+
+                    <div class="card-body">
+
+                        <h5>
+                            {{ post.title }}
+                        </h5>
+
+                        <p>
+                            {{ post.short_description|truncatewords:20 }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

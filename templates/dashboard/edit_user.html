@@ -1,0 +1,62 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h2>Edit User</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Username</label>
+        <input
+            type="text"
+            name="username"
+            class="form-control"
+            value="{{ user_obj.username }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input
+            type="email"
+            name="email"
+            class="form-control"
+            value="{{ user_obj.email }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Role</label>
+
+        <select
+            name="group"
+            class="form-control">
+
+            {% for group in groups %}
+
+            <option value="{{ group.id }}"
+                {% if group in user_obj.groups.all %}
+                    selected
+                {% endif %}
+            >
+                {{ group.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary">
+
+        Update
+
+    </button>
+
+</form>
+
+{% endblock %}

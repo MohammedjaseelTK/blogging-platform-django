@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Blog Image -->
+    <img
+        src="{{ post.image.url }}"
+        class="img-fluid rounded mb-4"
+        alt="{{ post.title }}"
+    >
+
+    <!-- Blog Title -->
+    <h1>{{ post.title }}</h1>
+
+    <!-- Author & Date -->
+    <p class="text-muted">
+        By {{ post.author }} |
+        {{ post.created_at }}
+    </p>
+
+    <hr>
+
+    <!-- Blog Content -->
+    <div>
+        {{ post.content|safe }}
+    </div>
+
+    <hr>
+
+    <!-- Comments Section -->
+    <h3>Comments</h3>
+
+    {% for comment in comments %}
+
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <strong>
+                    {{ comment.user.username }}
+                </strong>
+
+                <small class="text-muted">
+                    {{ comment.created_at }}
+                </small>
+
+                <p class="mt-2 mb-0">
+                    {{ comment.comment }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>No comments yet.</p>
+
+    {% endfor %}
+
+    <hr>
+
+    <!-- Add Comment Form -->
+    {% if user.is_authenticated %}
+
+        <h4>Add Comment</h4>
+
+        <form
+            method="POST"
+            action="{% url 'add_comment' post.slug %}"
+        >
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Add Comment
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <div class="alert alert-info">
+
+            Please
+            <a href="{% url 'login' %}">
+                login
+            </a>
+            to add a comment.
+
+        </div>
+
+    {% endif %}
+
+    <hr>
+
+    <!-- Related Posts -->
+    <h3>Related Posts</h3>
+
+    <div class="row">
+
+        {% for related in related_posts %}
+
+            <div class="col-md-4">
+
+                <div class="card mb-3">
+
+                    <img
+                        src="{{ related.image.url }}"
+                        class="card-img-top"
+                        alt="{{ related.title }}"
+                    >
+
+                    <div class="card-body">
+
+                        <h5>
+                            <a
+                                href="{% url 'blog_detail' related.slug %}"
+                                class="text-decoration-none"
+                            >
+                                {{ related.title }}
+                            </a>
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No related posts found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

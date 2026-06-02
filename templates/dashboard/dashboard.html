@@ -1,0 +1,93 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="container-fluid">
+
+    <h1 class="mb-4">Dashboard</h1>
+
+    <div class="mb-4">
+
+        <a href="{% url 'post_list' %}" class="btn btn-success">
+            Manage Posts
+        </a>
+
+        <a href="{% url 'category_list' %}" class="btn btn-primary">
+            Manage Categories
+        </a>
+
+        <a href="{% url 'user_list' %}" class="btn btn-dark">
+            Manage Users
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Blogs</h5>
+                    <h2>{{ total_posts }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Published Posts</h5>
+                    <h2>{{ published_posts }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Draft Posts</h5>
+                    <h2>{{ draft_posts }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Categories</h5>
+                    <h2>{{ category_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Comments</h5>
+                    <h2>{{ total_comments }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>All Blogs</h1>
+
+    <div class="row">
+
+        {% for post in blogs %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100">
+
+                <img src="{{ post.image.url }}"
+                     class="card-img-top">
+
+                <div class="card-body">
+
+                    <h5>
+                        {{ post.title }}
+                    </h5>
+
+                    <p>
+                        {{ post.short_description|truncatewords:20 }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

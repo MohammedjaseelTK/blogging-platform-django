@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>
+        Search Results:
+        "{{ keyword }}"
+    </h2>
+
+    <hr>
+
+    <div class="row">
+
+        {% for post in blogs %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card">
+
+                <img src="{{ post.image.url }}"
+                     class="card-img-top">
+
+                <div class="card-body">
+
+                    <h5>
+                        {{ post.title }}
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No matching blogs found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
