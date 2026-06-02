@@ -1,0 +1,292 @@
+# Multi-User Blogging Platform
+
+A full-featured Multi-User Blogging Platform built with Django, designed to provide a complete content management experience with role-based access control, dashboard analytics, blog publishing workflows, user management, comments, and REST API integration.
+
+---
+
+##  Features
+
+### Authentication & Authorization
+
+* User Registration
+* User Login & Logout
+* Role-Based Access Control
+* User Groups:
+
+  * Manager
+  * Editor
+  * Author
+* Protected Dashboard Routes
+
+### Blog Management
+
+* Create Blog Posts
+* Edit Blog Posts
+* Delete Blog Posts
+* Featured Posts
+* Draft & Published Workflow
+* Rich Text Editing with CKEditor
+* Automatic Slug Generation
+* Image Upload Support
+
+### Category Management
+
+* Create Categories
+* Edit Categories
+* Delete Categories
+* Category-wise Blog Filtering
+
+### User Management
+
+* Add Users
+* Edit Users
+* Delete Users
+* Assign User Roles
+* Group-Based Permissions
+
+### Comments System
+
+* Authenticated User Comments
+* Comment Listing on Blog Pages
+
+### Search & Navigation
+
+* Blog Search Functionality
+* Related Posts
+* Dynamic Navigation
+* Custom 404 Error Page
+
+### Dashboard Analytics
+
+* Total Posts
+* Published Posts
+* Draft Posts
+* Total Users
+* Total Comments
+
+### REST API
+
+* Blog API Endpoints
+* Category API Endpoints
+* Comment API Endpoints
+
+---
+
+##  Tech Stack
+
+### Backend
+
+* Python
+* Django
+* Django REST Framework
+
+### Frontend
+
+* HTML5
+* CSS3
+* Bootstrap 5
+* JavaScript
+
+### Database
+
+* SQLite
+
+### Additional Tools
+
+* CKEditor
+* Git
+* GitHub
+
+---
+
+##  Project Structure
+
+```text
+blog_platform/
+│
+├── accounts/
+├── blog/
+├── dashboard/
+├── core/
+│
+├── templates/
+├── static/
+├── media/
+│
+├── manage.py
+└── requirements.txt
+```
+
+---
+
+##  User Roles
+
+### Manager
+
+* Full Access
+* Manage Users
+* Manage Categories
+* Manage Blog Posts
+
+### Editor
+
+* Manage Blog Posts
+* Manage Content
+
+### Author
+
+* Create and Manage Own Posts
+* Add Comments
+
+---
+
+##  Dashboard Features
+
+The dashboard provides real-time statistics:
+
+* Total Blog Posts
+* Published Posts
+* Draft Posts
+* Total Registered Users
+* Total Comments
+
+---
+
+##  Key Functionalities
+
+* Multi-user authentication system
+* Blog publishing workflow
+* Content management dashboard
+* Role-based authorization
+* Search functionality
+* Comments system
+* Media uploads
+* Analytics dashboard
+* REST API support
+
+---
+
+##  Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/MohammedjaseelTK/blog-platform.git
+cd blog-platform
+```
+
+### Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Activate Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Apply Migrations
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+### Run Server
+
+```bash
+python manage.py runserver
+```
+
+---
+
+## API Endpoints
+
+### Blogs
+
+```text
+/api/posts/
+```
+
+### Categories
+
+```text
+/api/categories/
+```
+
+### Comments
+
+```text
+/ api/comments/
+```
+
+---
+
+## Future Enhancements
+
+* Email Notifications
+* Newsletter Subscription
+* Social Authentication
+* Blog Likes & Reactions
+* User Profiles
+* Dark Mode
+* AI-Powered Content Generation
+* Advanced Analytics
+
+---
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+* Django Development
+* Authentication & Authorization
+* CRUD Operations
+* REST API Development
+* Database Design
+* Role-Based Access Control
+* Dashboard Development
+* Git & GitHub Workflow
+* Deployment Preparation
+
+---
+
+## Author
+
+**Mohammed Jaseel**
+
+Aspiring Python Django Developer
+
+LinkedIn:
+http://linkedin.com/in/ᴍᴏʜᴀᴍᴍᴇᴅᴊᴀꜱᴇᴇʟ
+
+GitHub:
+https://github.com/MohammedjaseelTK
+
+---
+
+## License
+
+This project is developed for educational and portfolio purposes.
